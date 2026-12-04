@@ -3,16 +3,26 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions-official:
+        patterns:
+          - "actions/*"
+      codeql:
+        patterns:
+          - "github/codeql-action/*"
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+    cooldown:
+      default-days: 7
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
     groups:
-      babel:
-        patterns:
-          - "@babel*"
-          - "babel-*"
+      dev-dependencies:
+        dependency-type: "development"
+        update-types: ["minor", "patch"]
