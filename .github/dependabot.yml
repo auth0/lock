@@ -6,7 +6,12 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
+      exclude:
+        - "auth0/sdk-actions*"
     groups:
+      sdk-actions:
+        patterns:
+          - "auth0/sdk-actions*"
       github-actions-official:
         patterns:
           - "actions/*"
