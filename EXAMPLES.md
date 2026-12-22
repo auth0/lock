@@ -595,7 +595,8 @@ var options = {
       prefill: 'true',
       placeholder: 'I hereby agree that I want to receive marketing emails from your company',
       // placeholderHTML - is an optional field and overrides the value of placeholder
-      // do not use user inputted data for HTML fields as they are vulnerable to XSS
+      // the HTML is sanitized before rendering: scripts, event handler attributes and `javascript:` URLs are removed
+      // links are opened in a new tab with rel="noopener noreferrer"
       placeholderHTML:
         '<b>I hereby agree that I want to receive marketing emails from your company</b>',
       // ariaLabel - is an optional field
